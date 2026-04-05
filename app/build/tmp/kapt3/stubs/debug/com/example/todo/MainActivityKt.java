@@ -4,12 +4,13 @@ import android.os.Bundle;
 import androidx.activity.ComponentActivity;
 import androidx.compose.runtime.Composable;
 import androidx.navigation.NavType;
+import com.example.todo.alarm.TodoAlarmScheduler;
 import dagger.hilt.android.AndroidEntryPoint;
 
-@kotlin.Metadata(mv = {1, 9, 0}, k = 2, xi = 48, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u001a\b\u0010\u0000\u001a\u00020\u0001H\u0003\u00a8\u0006\u0002"}, d2 = {"TodoApp", "", "app_debug"})
+@kotlin.Metadata(mv = {1, 9, 0}, k = 2, xi = 48, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u001a\u0017\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\u0003\u00a2\u0006\u0002\u0010\u0004\u00a8\u0006\u0005"}, d2 = {"TodoApp", "", "initialTodoId", "", "(Ljava/lang/Long;)V", "app_debug"})
 public final class MainActivityKt {
     
     @androidx.compose.runtime.Composable()
-    private static final void TodoApp() {
+    private static final void TodoApp(java.lang.Long initialTodoId) {
     }
 }

@@ -10,10 +10,14 @@ data class TodoState(
     val memo: String = "",
     val priority: TodoPriority = TodoPriority.MEDIUM,
     val dueDate: LocalDateTime? = null,
+    val isAlarmEnabled: Boolean = false,
+    val alarmTime: LocalDateTime? = null,
     val originalTitle: String = "",
     val originalMemo: String = "",
     val originalPriority: TodoPriority = TodoPriority.MEDIUM,
     val originalDueDate: LocalDateTime? = null,
+    val originalIsAlarmEnabled: Boolean = false,
+    val originalAlarmTime: LocalDateTime? = null,
     val editingTodoId: Long? = null,
     val isSaving: Boolean = false,
     val isLoadingEditor: Boolean = false
@@ -25,5 +29,7 @@ data class TodoState(
         get() = title != originalTitle ||
             memo != originalMemo ||
             priority != originalPriority ||
-            dueDate != originalDueDate
+            dueDate != originalDueDate ||
+            isAlarmEnabled != originalIsAlarmEnabled ||
+            alarmTime != originalAlarmTime
 }

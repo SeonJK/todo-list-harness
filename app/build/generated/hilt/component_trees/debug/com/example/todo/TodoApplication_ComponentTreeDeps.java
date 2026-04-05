@@ -17,8 +17,10 @@ import dagger.hilt.processor.internal.definecomponent.codegen._dagger_hilt_andro
 import dagger.hilt.processor.internal.definecomponent.codegen._dagger_hilt_android_internal_builders_ViewModelComponentBuilder;
 import dagger.hilt.processor.internal.definecomponent.codegen._dagger_hilt_android_internal_builders_ViewWithFragmentComponentBuilder;
 import dagger.hilt.processor.internal.definecomponent.codegen._dagger_hilt_components_SingletonComponent;
+import hilt_aggregated_deps._androidx_hilt_work_HiltWrapper_WorkerFactoryModule;
 import hilt_aggregated_deps._com_example_todo_MainActivity_GeneratedInjector;
 import hilt_aggregated_deps._com_example_todo_TodoApplication_GeneratedInjector;
+import hilt_aggregated_deps._com_example_todo_alarm_RescheduleAlarmsWorker_HiltModule;
 import hilt_aggregated_deps._com_example_todo_di_DatabaseModule;
 import hilt_aggregated_deps._com_example_todo_di_RepositoryModule;
 import hilt_aggregated_deps._com_example_todo_feature_todo_presentation_TodoViewModel_HiltModules_BindsModule;
@@ -63,8 +65,10 @@ import hilt_aggregated_deps._dagger_hilt_android_internal_modules_HiltWrapper_Ac
         _dagger_hilt_components_SingletonComponent.class
     },
     aggregatedDeps = {
+        _androidx_hilt_work_HiltWrapper_WorkerFactoryModule.class,
         _com_example_todo_MainActivity_GeneratedInjector.class,
         _com_example_todo_TodoApplication_GeneratedInjector.class,
+        _com_example_todo_alarm_RescheduleAlarmsWorker_HiltModule.class,
         _com_example_todo_di_DatabaseModule.class,
         _com_example_todo_di_RepositoryModule.class,
         _com_example_todo_feature_todo_presentation_TodoViewModel_HiltModules_BindsModule.class,

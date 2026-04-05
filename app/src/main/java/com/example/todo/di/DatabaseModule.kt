@@ -2,6 +2,8 @@ package com.example.todo.di
 
 import android.content.Context
 import androidx.room.Room
+import com.example.todo.alarm.AndroidTodoAlarmScheduler
+import com.example.todo.alarm.TodoAlarmScheduler
 import com.example.todo.data.local.AppDatabase
 import com.example.todo.data.local.TodoDao
 import com.example.todo.data.repository.TodoRepositoryImpl
@@ -38,4 +40,9 @@ abstract class RepositoryModule {
     abstract fun bindTodoRepository(
         repositoryImpl: TodoRepositoryImpl
     ): TodoRepository
+
+    @Binds
+    abstract fun bindTodoAlarmScheduler(
+        scheduler: AndroidTodoAlarmScheduler
+    ): TodoAlarmScheduler
 }

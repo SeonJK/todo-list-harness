@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.example.todo.feature.todo.presentation.TodoStateTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-05T17:00:28" hostname="Jong-Kyuns-MacBook-Air.local" time="0.004">
+<testsuite name="com.example.todo.feature.todo.presentation.TodoStateTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-05T18:00:29" hostname="Jong-Kyuns-MacBook-Air.local" time="0.002">
   <properties/>
-  <testcase name="canSave is true only when title is not blank and not saving" classname="com.example.todo.feature.todo.presentation.TodoStateTest" time="0.004"/>
+  <testcase name="canSave is true only when title is not blank and not saving" classname="com.example.todo.feature.todo.presentation.TodoStateTest" time="0.002"/>
   <testcase name="hasUnsavedChanges reflects title or memo difference" classname="com.example.todo.feature.todo.presentation.TodoStateTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

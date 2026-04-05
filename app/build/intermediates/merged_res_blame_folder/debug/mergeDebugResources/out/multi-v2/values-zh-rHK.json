@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.todo.app-mergeDebugResources-69:/values-zh-rHK/values-zh-rHK.xml",
+            "outputFile": "com.example.todo.app-mergeDebugResources-73:/values-zh-rHK/values-zh-rHK.xml",
             "map": [
                 {
                     "source": "/Users/seonjk/.gradle/caches/transforms-4/b81427d9b25b0e20d72c1f53fa370202/transformed/material-1.12.0/res/values-zh-rHK/values-zh-rHK.xml",

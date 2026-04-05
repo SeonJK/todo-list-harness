@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns1="http://schemas.android.com/tools">
     <string name="add_todo">할 일 추가</string>
+    <string name="alarm_disabled_summary">알림이 꺼져 있습니다.</string>
+    <string name="alarm_due_date_summary">마감 1시간 전에 자동 알림이 울립니다.</string>
+    <string name="alarm_label">알림</string>
+    <string name="alarm_notification_body">설정한 할 일을 확인해 주세요.</string>
+    <string name="alarm_off">알림 꺼짐</string>
+    <string name="alarm_on">알림 켜짐</string>
+    <string name="alarm_permission_required">알림을 켜려면 알림 권한이 필요합니다.</string>
+    <string name="alarm_requires_time_summary">직접 알림 시간을 선택하거나 마감일을 설정해 주세요.</string>
     <string name="app_name">TODO List</string>
     <string name="back">뒤로가기</string>
+    <string name="clear_alarm_time">직접 알림 지우기</string>
     <string name="clear_due_date">마감일 지우기</string>
     <string name="continue_editing">계속 작성</string>
     <string name="delete_todo">할 일 삭제</string>

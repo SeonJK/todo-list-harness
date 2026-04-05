@@ -1262,7 +1262,11 @@ attr yearStyle
 attr yearTodayStyle
 bool abc_action_bar_embed_tabs
 bool abc_config_actionMenuItemAllCaps
+bool enable_system_alarm_service_default
+bool enable_system_foreground_service_default
+bool enable_system_job_service_default
 bool mtrl_btn_textappearance_all_caps
+bool workmanager_test_configuration
 color abc_background_cache_hint_selector_material_dark
 color abc_background_cache_hint_selector_material_light
 color abc_btn_colored_borderless_text_material
@@ -3713,6 +3717,14 @@ string abc_shareactionprovider_share_with
 string abc_shareactionprovider_share_with_application
 string abc_toolbar_collapse_description
 string add_todo
+string alarm_disabled_summary
+string alarm_due_date_summary
+string alarm_label
+string alarm_notification_body
+string alarm_off
+string alarm_on
+string alarm_permission_required
+string alarm_requires_time_summary
 string androidx_startup
 string app_name
 string appbar_scrolling_view_behavior
@@ -3733,6 +3745,7 @@ string call_notification_screening_text
 string character_counter_content_description
 string character_counter_overflowed_content_description
 string character_counter_pattern
+string clear_alarm_time
 string clear_due_date
 string clear_text_end_icon_content_description
 string close_drawer

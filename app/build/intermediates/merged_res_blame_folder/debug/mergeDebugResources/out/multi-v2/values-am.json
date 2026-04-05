@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.todo.app-mergeDebugResources-69:/values-am/values-am.xml",
+            "outputFile": "com.example.todo.app-mergeDebugResources-73:/values-am/values-am.xml",
             "map": [
                 {
                     "source": "/Users/seonjk/.gradle/caches/transforms-4/6b853d29955319f802c55f1030d9aff2/transformed/core-1.13.1/res/values-am/values-am.xml",

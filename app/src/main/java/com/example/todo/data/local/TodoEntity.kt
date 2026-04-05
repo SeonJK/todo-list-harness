@@ -13,7 +13,9 @@ data class TodoEntity(
     val memo: String,
     val isCompleted: Boolean,
     val priority: TodoPriority,
-    val dueDate: LocalDateTime?
+    val dueDate: LocalDateTime?,
+    val isAlarmEnabled: Boolean,
+    val alarmTime: LocalDateTime?
 )
 
 fun TodoEntity.toDomain(): Todo = Todo(
@@ -22,7 +24,9 @@ fun TodoEntity.toDomain(): Todo = Todo(
     memo = memo,
     isCompleted = isCompleted,
     priority = priority,
-    dueDate = dueDate
+    dueDate = dueDate,
+    isAlarmEnabled = isAlarmEnabled,
+    alarmTime = alarmTime
 )
 
 fun Todo.toEntity(): TodoEntity = TodoEntity(
@@ -31,5 +35,7 @@ fun Todo.toEntity(): TodoEntity = TodoEntity(
     memo = memo,
     isCompleted = isCompleted,
     priority = priority,
-    dueDate = dueDate
+    dueDate = dueDate,
+    isAlarmEnabled = isAlarmEnabled,
+    alarmTime = alarmTime
 )
