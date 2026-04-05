@@ -1,0 +1,22 @@
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+
+# Local machine / secrets
+local.properties
+
+# Android / Gradle
+.gradle/
+build/
+*/build/
+.cxx/
+captures/
+
+# Kotlin
+.kotlin/
+out/
+
+# Harness local workspace
+/harness/
