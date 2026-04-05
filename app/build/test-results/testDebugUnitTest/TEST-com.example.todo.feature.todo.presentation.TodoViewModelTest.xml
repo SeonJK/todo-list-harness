@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.example.todo.feature.todo.presentation.TodoViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-05T18:00:29" hostname="Jong-Kyuns-MacBook-Air.local" time="0.03">
+<testsuite name="com.example.todo.feature.todo.presentation.TodoViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-05T18:49:34" hostname="Jong-Kyuns-MacBook-Air.local" time="0.026">
   <properties/>
-  <testcase name="blank title cannot be saved" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.015"/>
-  <testcase name="saveTodo adds trimmed item and emits navigate back" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.008"/>
-  <testcase name="delete then undo restores the item" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.005"/>
-  <testcase name="saveTodo persists priority and due date" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.002"/>
+  <testcase name="blank title cannot be saved" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.013"/>
+  <testcase name="saveTodo adds trimmed item and emits navigate back" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.005"/>
+  <testcase name="delete then undo restores the item" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.007"/>
+  <testcase name="saveTodo persists priority and due date" classname="com.example.todo.feature.todo.presentation.TodoViewModelTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

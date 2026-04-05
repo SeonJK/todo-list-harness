@@ -20,6 +20,7 @@
     <string name="alarm_due_date_summary">마감 1시간 전에 자동 알림이 울립니다.</string>
     <string name="alarm_requires_time_summary">직접 알림 시간을 선택하거나 마감일을 설정해 주세요.</string>
     <string name="alarm_permission_required">알림을 켜려면 알림 권한이 필요합니다.</string>
+    <string name="alarm_permission_denied">권한이 없어 알림은 켜지지 않았습니다.</string>
     <string name="alarm_notification_body">설정한 할 일을 확인해 주세요.</string>
     <string name="save">저장</string>
     <string name="empty_title">할 일이 아직 없습니다</string>
@@ -27,6 +28,7 @@
     <string name="deleted_message">할 일을 삭제했습니다</string>
     <string name="undo">실행 취소</string>
     <string name="save_failed">저장에 실패했습니다. 다시 시도해 주세요.</string>
+    <string name="title_required_message">제목은 반드시 입력해야 합니다.</string>
     <string name="discard_changes_title">변경사항을 버릴까요?</string>
     <string name="discard_changes_message">저장하지 않은 내용이 사라집니다.</string>
     <string name="discard">버리기</string>

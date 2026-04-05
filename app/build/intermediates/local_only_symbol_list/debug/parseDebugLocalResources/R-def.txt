@@ -7,6 +7,7 @@ string alarm_label
 string alarm_notification_body
 string alarm_off
 string alarm_on
+string alarm_permission_denied
 string alarm_permission_required
 string alarm_requires_time_summary
 string app_name
@@ -33,6 +34,7 @@ string save_failed
 string select_due_date
 string select_due_time
 string title_label
+string title_required_message
 string todo_add
 string todo_edit
 string todo_list_title

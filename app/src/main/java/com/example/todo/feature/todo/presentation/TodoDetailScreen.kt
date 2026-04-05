@@ -96,6 +96,7 @@ fun TodoDetailScreen(
     modifier: Modifier = Modifier
 ) {
     var showDiscardDialog by remember { mutableStateOf(false) }
+    var permissionDeniedMessage by remember { mutableStateOf(false) }
     val openDateTimePicker = rememberDateTimePicker { onIntent(TodoIntent.UpdateDueDate(it)) }
     val openAlarmTimePicker = rememberDateTimePicker { onIntent(TodoIntent.UpdateAlarmTime(it)) }
     val context = LocalContext.current
@@ -104,6 +105,17 @@ fun TodoDetailScreen(
     ) { granted ->
         if (granted) {
             onIntent(TodoIntent.UpdateAlarmEnabled(true))
+        } else {
+            permissionDeniedMessage = true
+        }
+    }
+
+    LaunchedEffect(permissionDeniedMessage) {
+        if (permissionDeniedMessage) {
+            snackbarHostState.showSnackbar(
+                message = context.getString(R.string.alarm_permission_denied)
+            )
+            permissionDeniedMessage = false
         }
     }
 
@@ -241,7 +253,7 @@ fun TodoDetailScreen(
                 )
                 if (state.title.isBlank()) {
                     Text(
-                        text = stringResource(R.string.title_label),
+                        text = stringResource(R.string.title_required_message),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
