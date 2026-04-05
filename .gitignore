@@ -19,4 +19,4 @@ captures/
 out/
 
 # Harness local workspace
-/harness/
+harness/

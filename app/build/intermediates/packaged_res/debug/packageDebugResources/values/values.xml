@@ -7,6 +7,7 @@
     <string name="alarm_notification_body">설정한 할 일을 확인해 주세요.</string>
     <string name="alarm_off">알림 꺼짐</string>
     <string name="alarm_on">알림 켜짐</string>
+    <string name="alarm_permission_denied">권한이 없어 알림은 켜지지 않았습니다.</string>
     <string name="alarm_permission_required">알림을 켜려면 알림 권한이 필요합니다.</string>
     <string name="alarm_requires_time_summary">직접 알림 시간을 선택하거나 마감일을 설정해 주세요.</string>
     <string name="app_name">TODO List</string>
@@ -33,6 +34,7 @@
     <string name="select_due_date">날짜 선택</string>
     <string name="select_due_time">시간 선택</string>
     <string name="title_label">제목</string>
+    <string name="title_required_message">제목은 반드시 입력해야 합니다.</string>
     <string name="todo_add">할 일 추가</string>
     <string name="todo_edit">할 일 수정</string>
     <string name="todo_list_title">할 일 목록</string>
