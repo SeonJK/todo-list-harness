@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.example.todo.domain.usecase.ToggleTodoCompleteUseCaseTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-04-05T17:00:28" hostname="Jong-Kyuns-MacBook-Air.local" time="0.242">
+<testsuite name="com.example.todo.domain.usecase.ToggleTodoCompleteUseCaseTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-04-05T18:00:29" hostname="Jong-Kyuns-MacBook-Air.local" time="0.115">
   <properties/>
-  <testcase name="invoke toggles completion state before update" classname="com.example.todo.domain.usecase.ToggleTodoCompleteUseCaseTest" time="0.242"/>
+  <testcase name="invoke toggles completion state before update" classname="com.example.todo.domain.usecase.ToggleTodoCompleteUseCaseTest" time="0.115"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

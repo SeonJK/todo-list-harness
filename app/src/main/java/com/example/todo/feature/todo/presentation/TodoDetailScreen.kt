@@ -1,6 +1,11 @@
 package com.example.todo.feature.todo.presentation
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,8 +41,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -90,6 +97,15 @@ fun TodoDetailScreen(
 ) {
     var showDiscardDialog by remember { mutableStateOf(false) }
     val openDateTimePicker = rememberDateTimePicker { onIntent(TodoIntent.UpdateDueDate(it)) }
+    val openAlarmTimePicker = rememberDateTimePicker { onIntent(TodoIntent.UpdateAlarmTime(it)) }
+    val context = LocalContext.current
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            onIntent(TodoIntent.UpdateAlarmEnabled(true))
+        }
+    }
 
     BackHandler(enabled = state.hasUnsavedChanges) {
         showDiscardDialog = true
@@ -201,6 +217,28 @@ fun TodoDetailScreen(
                     onPick = { openDateTimePicker(state.dueDate) },
                     onClear = { onIntent(TodoIntent.UpdateDueDate(null)) }
                 )
+                AlarmSection(
+                    isAlarmEnabled = state.isAlarmEnabled,
+                    dueDate = state.dueDate,
+                    alarmTime = state.alarmTime,
+                    onToggle = { enabled ->
+                        if (!enabled) {
+                            onIntent(TodoIntent.UpdateAlarmEnabled(false))
+                        } else if (
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.POST_NOTIFICATIONS
+                            ) != PackageManager.PERMISSION_GRANTED
+                        ) {
+                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            onIntent(TodoIntent.UpdateAlarmEnabled(true))
+                        }
+                    },
+                    onPickCustomTime = { openAlarmTimePicker(state.alarmTime) },
+                    onClearCustomTime = { onIntent(TodoIntent.UpdateAlarmTime(null)) }
+                )
                 if (state.title.isBlank()) {
                     Text(
                         text = stringResource(R.string.title_label),
@@ -279,5 +317,64 @@ private fun DueDateSection(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun AlarmSection(
+    isAlarmEnabled: Boolean,
+    dueDate: LocalDateTime?,
+    alarmTime: LocalDateTime?,
+    onToggle: (Boolean) -> Unit,
+    onPickCustomTime: () -> Unit,
+    onClearCustomTime: () -> Unit
+) {
+    Column {
+        Text(
+            text = stringResource(R.string.alarm_label),
+            style = MaterialTheme.typography.labelLarge
+        )
+        Row(
+            modifier = Modifier
+                .padding(top = 8.dp)
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            FilterChip(
+                selected = isAlarmEnabled,
+                onClick = { onToggle(!isAlarmEnabled) },
+                label = {
+                    Text(
+                        text = if (isAlarmEnabled) {
+                            stringResource(R.string.alarm_on)
+                        } else {
+                            stringResource(R.string.alarm_off)
+                        }
+                    )
+                }
+            )
+            OutlinedButton(
+                onClick = onPickCustomTime,
+                enabled = isAlarmEnabled
+            ) {
+                Text(text = stringResource(R.string.select_due_time))
+            }
+            if (isAlarmEnabled && alarmTime != null) {
+                AssistChip(
+                    onClick = onClearCustomTime,
+                    label = { Text(text = stringResource(R.string.clear_alarm_time)) }
+                )
+            }
+        }
+        Text(
+            text = when {
+                !isAlarmEnabled -> stringResource(R.string.alarm_disabled_summary)
+                alarmTime != null -> alarmTime.format(DetailDueDateFormatter)
+                dueDate != null -> stringResource(R.string.alarm_due_date_summary)
+                else -> stringResource(R.string.alarm_requires_time_summary)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(top = 8.dp)
+        )
     }
 }

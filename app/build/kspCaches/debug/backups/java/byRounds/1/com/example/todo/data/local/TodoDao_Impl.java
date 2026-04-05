@@ -50,7 +50,7 @@ public final class TodoDao_Impl implements TodoDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `todos` (`id`,`title`,`memo`,`isCompleted`,`priority`,`dueDate`) VALUES (nullif(?, 0),?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `todos` (`id`,`title`,`memo`,`isCompleted`,`priority`,`dueDate`,`isAlarmEnabled`,`alarmTime`) VALUES (nullif(?, 0),?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -72,6 +72,14 @@ public final class TodoDao_Impl implements TodoDao {
           statement.bindNull(6);
         } else {
           statement.bindString(6, _tmp_2);
+        }
+        final int _tmp_3 = entity.isAlarmEnabled() ? 1 : 0;
+        statement.bindLong(7, _tmp_3);
+        final String _tmp_4 = __converters.fromLocalDateTime(entity.getAlarmTime());
+        if (_tmp_4 == null) {
+          statement.bindNull(8);
+        } else {
+          statement.bindString(8, _tmp_4);
         }
       }
     };
@@ -92,7 +100,7 @@ public final class TodoDao_Impl implements TodoDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `todos` SET `id` = ?,`title` = ?,`memo` = ?,`isCompleted` = ?,`priority` = ?,`dueDate` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `todos` SET `id` = ?,`title` = ?,`memo` = ?,`isCompleted` = ?,`priority` = ?,`dueDate` = ?,`isAlarmEnabled` = ?,`alarmTime` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -115,7 +123,15 @@ public final class TodoDao_Impl implements TodoDao {
         } else {
           statement.bindString(6, _tmp_2);
         }
-        statement.bindLong(7, entity.getId());
+        final int _tmp_3 = entity.isAlarmEnabled() ? 1 : 0;
+        statement.bindLong(7, _tmp_3);
+        final String _tmp_4 = __converters.fromLocalDateTime(entity.getAlarmTime());
+        if (_tmp_4 == null) {
+          statement.bindNull(8);
+        } else {
+          statement.bindString(8, _tmp_4);
+        }
+        statement.bindLong(9, entity.getId());
       }
     };
   }
@@ -193,6 +209,8 @@ public final class TodoDao_Impl implements TodoDao {
           final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "isCompleted");
           final int _cursorIndexOfPriority = CursorUtil.getColumnIndexOrThrow(_cursor, "priority");
           final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
+          final int _cursorIndexOfIsAlarmEnabled = CursorUtil.getColumnIndexOrThrow(_cursor, "isAlarmEnabled");
+          final int _cursorIndexOfAlarmTime = CursorUtil.getColumnIndexOrThrow(_cursor, "alarmTime");
           final List<TodoEntity> _result = new ArrayList<TodoEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TodoEntity _item;
@@ -227,7 +245,19 @@ public final class TodoDao_Impl implements TodoDao {
               _tmp_3 = _cursor.getString(_cursorIndexOfDueDate);
             }
             _tmpDueDate = __converters.toLocalDateTime(_tmp_3);
-            _item = new TodoEntity(_tmpId,_tmpTitle,_tmpMemo,_tmpIsCompleted,_tmpPriority,_tmpDueDate);
+            final boolean _tmpIsAlarmEnabled;
+            final int _tmp_4;
+            _tmp_4 = _cursor.getInt(_cursorIndexOfIsAlarmEnabled);
+            _tmpIsAlarmEnabled = _tmp_4 != 0;
+            final LocalDateTime _tmpAlarmTime;
+            final String _tmp_5;
+            if (_cursor.isNull(_cursorIndexOfAlarmTime)) {
+              _tmp_5 = null;
+            } else {
+              _tmp_5 = _cursor.getString(_cursorIndexOfAlarmTime);
+            }
+            _tmpAlarmTime = __converters.toLocalDateTime(_tmp_5);
+            _item = new TodoEntity(_tmpId,_tmpTitle,_tmpMemo,_tmpIsCompleted,_tmpPriority,_tmpDueDate,_tmpIsAlarmEnabled,_tmpAlarmTime);
             _result.add(_item);
           }
           return _result;
@@ -262,6 +292,8 @@ public final class TodoDao_Impl implements TodoDao {
           final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "isCompleted");
           final int _cursorIndexOfPriority = CursorUtil.getColumnIndexOrThrow(_cursor, "priority");
           final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
+          final int _cursorIndexOfIsAlarmEnabled = CursorUtil.getColumnIndexOrThrow(_cursor, "isAlarmEnabled");
+          final int _cursorIndexOfAlarmTime = CursorUtil.getColumnIndexOrThrow(_cursor, "alarmTime");
           final TodoEntity _result;
           if (_cursor.moveToFirst()) {
             final long _tmpId;
@@ -295,7 +327,19 @@ public final class TodoDao_Impl implements TodoDao {
               _tmp_3 = _cursor.getString(_cursorIndexOfDueDate);
             }
             _tmpDueDate = __converters.toLocalDateTime(_tmp_3);
-            _result = new TodoEntity(_tmpId,_tmpTitle,_tmpMemo,_tmpIsCompleted,_tmpPriority,_tmpDueDate);
+            final boolean _tmpIsAlarmEnabled;
+            final int _tmp_4;
+            _tmp_4 = _cursor.getInt(_cursorIndexOfIsAlarmEnabled);
+            _tmpIsAlarmEnabled = _tmp_4 != 0;
+            final LocalDateTime _tmpAlarmTime;
+            final String _tmp_5;
+            if (_cursor.isNull(_cursorIndexOfAlarmTime)) {
+              _tmp_5 = null;
+            } else {
+              _tmp_5 = _cursor.getString(_cursorIndexOfAlarmTime);
+            }
+            _tmpAlarmTime = __converters.toLocalDateTime(_tmp_5);
+            _result = new TodoEntity(_tmpId,_tmpTitle,_tmpMemo,_tmpIsCompleted,_tmpPriority,_tmpDueDate,_tmpIsAlarmEnabled,_tmpAlarmTime);
           } else {
             _result = null;
           }

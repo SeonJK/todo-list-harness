@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.todo.R
+import com.example.todo.alarm.TodoAlarmScheduler
 import com.example.todo.domain.model.Todo
 import com.example.todo.domain.model.TodoPriority
 import com.example.todo.domain.usecase.AddTodoUseCase
@@ -31,7 +32,8 @@ class TodoViewModel @Inject constructor(
     private val addTodoUseCase: AddTodoUseCase,
     private val updateTodoUseCase: UpdateTodoUseCase,
     private val deleteTodoUseCase: DeleteTodoUseCase,
-    private val toggleTodoCompleteUseCase: ToggleTodoCompleteUseCase
+    private val toggleTodoCompleteUseCase: ToggleTodoCompleteUseCase,
+    private val alarmScheduler: TodoAlarmScheduler
 ) : ViewModel() {
     private val _state = MutableStateFlow(TodoState())
     val state: StateFlow<TodoState> = _state.asStateFlow()
@@ -70,6 +72,22 @@ class TodoViewModel @Inject constructor(
             is TodoIntent.UpdateDueDate -> {
                 _state.update { it.copy(dueDate = intent.dueDate) }
             }
+            is TodoIntent.UpdateAlarmEnabled -> {
+                _state.update {
+                    it.copy(
+                        isAlarmEnabled = intent.enabled,
+                        alarmTime = if (intent.enabled) it.alarmTime else null
+                    )
+                }
+            }
+            is TodoIntent.UpdateAlarmTime -> {
+                _state.update {
+                    it.copy(
+                        alarmTime = intent.alarmTime,
+                        isAlarmEnabled = intent.alarmTime != null || it.isAlarmEnabled
+                    )
+                }
+            }
             TodoIntent.SaveTodo -> saveTodo()
             is TodoIntent.ToggleCompletion -> toggleCompletion(intent.todo)
             is TodoIntent.DeleteTodo -> deleteTodo(intent.todo)
@@ -95,8 +113,12 @@ class TodoViewModel @Inject constructor(
                     originalMemo = todo.memo,
                     priority = todo.priority,
                     dueDate = todo.dueDate,
+                    isAlarmEnabled = todo.isAlarmEnabled,
+                    alarmTime = todo.alarmTime,
                     originalPriority = todo.priority,
                     originalDueDate = todo.dueDate,
+                    originalIsAlarmEnabled = todo.isAlarmEnabled,
+                    originalAlarmTime = todo.alarmTime,
                     editingTodoId = todo.id,
                     isLoadingEditor = false
                 )
@@ -122,17 +144,21 @@ class TodoViewModel @Inject constructor(
                     memo = trimmedMemo,
                     isCompleted = false,
                     priority = current.priority,
-                    dueDate = current.dueDate
+                    dueDate = current.dueDate,
+                    isAlarmEnabled = current.isAlarmEnabled,
+                    alarmTime = current.alarmTime
                 )
 
-                if (current.editingTodoId == null) {
-                    addTodoUseCase(todo)
+                val savedTodo = if (current.editingTodoId == null) {
+                    val newId = addTodoUseCase(todo)
+                    todo.copy(id = newId)
                 } else {
                     val previous = getTodoByIdUseCase(current.editingTodoId)
-                    updateTodoUseCase(
-                        todo.copy(isCompleted = previous?.isCompleted ?: false)
-                    )
+                    todo.copy(isCompleted = previous?.isCompleted ?: false).also {
+                        updateTodoUseCase(it)
+                    }
                 }
+                alarmScheduler.sync(savedTodo)
             }.onSuccess {
                 _state.update {
                     it.copy(
@@ -140,7 +166,9 @@ class TodoViewModel @Inject constructor(
                         originalTitle = trimmedTitle,
                         originalMemo = trimmedMemo,
                         originalPriority = current.priority,
-                        originalDueDate = current.dueDate
+                        originalDueDate = current.dueDate,
+                        originalIsAlarmEnabled = current.isAlarmEnabled,
+                        originalAlarmTime = current.alarmTime
                     )
                 }
                 emitEffect(TodoEffect.NavigateBack)
@@ -153,13 +181,20 @@ class TodoViewModel @Inject constructor(
 
     private fun toggleCompletion(todo: Todo) {
         viewModelScope.launch {
+            val updatedTodo = todo.copy(isCompleted = !todo.isCompleted)
             toggleTodoCompleteUseCase(todo)
+            if (updatedTodo.isCompleted) {
+                alarmScheduler.cancel(todo.id)
+            } else {
+                alarmScheduler.sync(updatedTodo)
+            }
         }
     }
 
     private fun deleteTodo(todo: Todo) {
         viewModelScope.launch {
             deleteTodoUseCase(todo)
+            alarmScheduler.cancel(todo.id)
             lastDeletedTodo = todo
             emitEffect(
                 TodoEffect.ShowMessage(
@@ -174,7 +209,9 @@ class TodoViewModel @Inject constructor(
     private fun undoDelete() {
         val todo = lastDeletedTodo ?: return
         viewModelScope.launch {
-            addTodoUseCase(todo.copy(id = 0L))
+            val restoredTodo = todo.copy(id = 0L)
+            val newId = addTodoUseCase(restoredTodo)
+            alarmScheduler.sync(restoredTodo.copy(id = newId))
             lastDeletedTodo = null
         }
     }

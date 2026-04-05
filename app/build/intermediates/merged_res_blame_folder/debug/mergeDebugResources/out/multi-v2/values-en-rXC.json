@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.todo.app-mergeDebugResources-69:/values-en-rXC/values-en-rXC.xml",
+            "outputFile": "com.example.todo.app-mergeDebugResources-73:/values-en-rXC/values-en-rXC.xml",
             "map": [
                 {
                     "source": "/Users/seonjk/.gradle/caches/transforms-4/fbccd0f1ef75a2eaabe3243485b1a662/transformed/material3-release/res/values-en-rXC/values-en-rXC.xml",

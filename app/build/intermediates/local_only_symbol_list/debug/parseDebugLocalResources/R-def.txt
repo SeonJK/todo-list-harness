@@ -1,8 +1,17 @@
 R_DEF: Internal format may change without notice
 local
 string add_todo
+string alarm_disabled_summary
+string alarm_due_date_summary
+string alarm_label
+string alarm_notification_body
+string alarm_off
+string alarm_on
+string alarm_permission_required
+string alarm_requires_time_summary
 string app_name
 string back
+string clear_alarm_time
 string clear_due_date
 string continue_editing
 string delete_todo

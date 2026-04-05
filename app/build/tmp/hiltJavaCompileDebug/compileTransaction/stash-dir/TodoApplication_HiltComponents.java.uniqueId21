@@ -1,5 +1,7 @@
 package com.example.todo;
 
+import androidx.hilt.work.HiltWrapper_WorkerFactoryModule;
+import com.example.todo.alarm.RescheduleAlarmsWorker_HiltModule;
 import com.example.todo.di.DatabaseModule;
 import com.example.todo.di.RepositoryModule;
 import com.example.todo.feature.todo.presentation.TodoViewModel_HiltModules;
@@ -130,7 +132,9 @@ public final class TodoApplication_HiltComponents {
           ApplicationContextModule.class,
           DatabaseModule.class,
           HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule.class,
+          HiltWrapper_WorkerFactoryModule.class,
           RepositoryModule.class,
+          RescheduleAlarmsWorker_HiltModule.class,
           ActivityRetainedCBuilderModule.class,
           ServiceCBuilderModule.class
       }

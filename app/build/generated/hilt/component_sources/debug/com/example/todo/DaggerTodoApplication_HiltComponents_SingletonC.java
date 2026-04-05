@@ -2,10 +2,19 @@ package com.example.todo;
 
 import android.app.Activity;
 import android.app.Service;
+import android.content.Context;
 import android.view.View;
 import androidx.fragment.app.Fragment;
+import androidx.hilt.work.HiltWorkerFactory;
+import androidx.hilt.work.WorkerAssistedFactory;
+import androidx.hilt.work.WorkerFactoryModule_ProvideFactoryFactory;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
+import androidx.work.ListenableWorker;
+import androidx.work.WorkerParameters;
+import com.example.todo.alarm.AndroidTodoAlarmScheduler;
+import com.example.todo.alarm.RescheduleAlarmsWorker;
+import com.example.todo.alarm.RescheduleAlarmsWorker_AssistedFactory;
 import com.example.todo.data.local.AppDatabase;
 import com.example.todo.data.local.TodoDao;
 import com.example.todo.data.repository.TodoRepositoryImpl;
@@ -19,6 +28,7 @@ import com.example.todo.domain.usecase.ToggleTodoCompleteUseCase;
 import com.example.todo.domain.usecase.UpdateTodoUseCase;
 import com.example.todo.feature.todo.presentation.TodoViewModel;
 import com.example.todo.feature.todo.presentation.TodoViewModel_HiltModules;
+import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import dagger.hilt.android.ActivityRetainedLifecycle;
 import dagger.hilt.android.ViewModelLifecycle;
 import dagger.hilt.android.internal.builders.ActivityComponentBuilder;
@@ -41,6 +51,7 @@ import dagger.internal.KeepFieldType;
 import dagger.internal.LazyClassKeyMap;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
+import dagger.internal.SingleCheck;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -497,7 +508,7 @@ public final class DaggerTodoApplication_HiltComponents_SingletonC {
       public T get() {
         switch (id) {
           case 0: // com.example.todo.feature.todo.presentation.TodoViewModel 
-          return (T) new TodoViewModel(viewModelCImpl.savedStateHandle, viewModelCImpl.getTodosUseCase(), viewModelCImpl.getTodoByIdUseCase(), viewModelCImpl.addTodoUseCase(), viewModelCImpl.updateTodoUseCase(), viewModelCImpl.deleteTodoUseCase(), viewModelCImpl.toggleTodoCompleteUseCase());
+          return (T) new TodoViewModel(viewModelCImpl.savedStateHandle, viewModelCImpl.getTodosUseCase(), viewModelCImpl.getTodoByIdUseCase(), viewModelCImpl.addTodoUseCase(), viewModelCImpl.updateTodoUseCase(), viewModelCImpl.deleteTodoUseCase(), viewModelCImpl.toggleTodoCompleteUseCase(), singletonCImpl.androidTodoAlarmSchedulerProvider.get());
 
           default: throw new AssertionError(id);
         }
@@ -581,6 +592,10 @@ public final class DaggerTodoApplication_HiltComponents_SingletonC {
 
     private Provider<AppDatabase> provideAppDatabaseProvider;
 
+    private Provider<AndroidTodoAlarmScheduler> androidTodoAlarmSchedulerProvider;
+
+    private Provider<RescheduleAlarmsWorker_AssistedFactory> rescheduleAlarmsWorker_AssistedFactoryProvider;
+
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
       this.applicationContextModule = applicationContextModuleParam;
       initialize(applicationContextModuleParam);
@@ -595,13 +610,25 @@ public final class DaggerTodoApplication_HiltComponents_SingletonC {
       return new TodoRepositoryImpl(todoDao());
     }
 
+    private Map<String, javax.inject.Provider<WorkerAssistedFactory<? extends ListenableWorker>>> mapOfStringAndProviderOfWorkerAssistedFactoryOf(
+        ) {
+      return Collections.<String, javax.inject.Provider<WorkerAssistedFactory<? extends ListenableWorker>>>singletonMap("com.example.todo.alarm.RescheduleAlarmsWorker", ((Provider) rescheduleAlarmsWorker_AssistedFactoryProvider));
+    }
+
+    private HiltWorkerFactory hiltWorkerFactory() {
+      return WorkerFactoryModule_ProvideFactoryFactory.provideFactory(mapOfStringAndProviderOfWorkerAssistedFactoryOf());
+    }
+
     @SuppressWarnings("unchecked")
     private void initialize(final ApplicationContextModule applicationContextModuleParam) {
-      this.provideAppDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<AppDatabase>(singletonCImpl, 0));
+      this.provideAppDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<AppDatabase>(singletonCImpl, 2));
+      this.androidTodoAlarmSchedulerProvider = DoubleCheck.provider(new SwitchingProvider<AndroidTodoAlarmScheduler>(singletonCImpl, 1));
+      this.rescheduleAlarmsWorker_AssistedFactoryProvider = SingleCheck.provider(new SwitchingProvider<RescheduleAlarmsWorker_AssistedFactory>(singletonCImpl, 0));
     }
 
     @Override
     public void injectTodoApplication(TodoApplication todoApplication) {
+      injectTodoApplication2(todoApplication);
     }
 
     @Override
@@ -619,6 +646,12 @@ public final class DaggerTodoApplication_HiltComponents_SingletonC {
       return new ServiceCBuilder(singletonCImpl);
     }
 
+    @CanIgnoreReturnValue
+    private TodoApplication injectTodoApplication2(TodoApplication instance) {
+      TodoApplication_MembersInjector.injectWorkerFactory(instance, hiltWorkerFactory());
+      return instance;
+    }
+
     private static final class SwitchingProvider<T> implements Provider<T> {
       private final SingletonCImpl singletonCImpl;
 
@@ -633,7 +666,18 @@ public final class DaggerTodoApplication_HiltComponents_SingletonC {
       @Override
       public T get() {
         switch (id) {
-          case 0: // com.example.todo.data.local.AppDatabase 
+          case 0: // com.example.todo.alarm.RescheduleAlarmsWorker_AssistedFactory 
+          return (T) new RescheduleAlarmsWorker_AssistedFactory() {
+            @Override
+            public RescheduleAlarmsWorker create(Context appContext, WorkerParameters params) {
+              return new RescheduleAlarmsWorker(appContext, params, singletonCImpl.androidTodoAlarmSchedulerProvider.get());
+            }
+          };
+
+          case 1: // com.example.todo.alarm.AndroidTodoAlarmScheduler 
+          return (T) new AndroidTodoAlarmScheduler(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.todoRepositoryImpl());
+
+          case 2: // com.example.todo.data.local.AppDatabase 
           return (T) DatabaseModule_ProvideAppDatabaseFactory.provideAppDatabase(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);

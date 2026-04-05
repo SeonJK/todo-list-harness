@@ -8,7 +8,9 @@ data class Todo(
     val memo: String = "",
     val isCompleted: Boolean = false,
     val priority: TodoPriority = TodoPriority.MEDIUM,
-    val dueDate: LocalDateTime? = null
+    val dueDate: LocalDateTime? = null,
+    val isAlarmEnabled: Boolean = false,
+    val alarmTime: LocalDateTime? = null
 )
 
 enum class TodoPriority {

@@ -1,6 +1,7 @@
 package com.example.todo.feature.todo.presentation;
 
 import androidx.lifecycle.SavedStateHandle;
+import com.example.todo.alarm.TodoAlarmScheduler;
 import com.example.todo.domain.usecase.AddTodoUseCase;
 import com.example.todo.domain.usecase.DeleteTodoUseCase;
 import com.example.todo.domain.usecase.GetTodoByIdUseCase;
@@ -44,13 +45,16 @@ public final class TodoViewModel_Factory implements Factory<TodoViewModel> {
 
   private final Provider<ToggleTodoCompleteUseCase> toggleTodoCompleteUseCaseProvider;
 
+  private final Provider<TodoAlarmScheduler> alarmSchedulerProvider;
+
   public TodoViewModel_Factory(Provider<SavedStateHandle> savedStateHandleProvider,
       Provider<GetTodosUseCase> getTodosUseCaseProvider,
       Provider<GetTodoByIdUseCase> getTodoByIdUseCaseProvider,
       Provider<AddTodoUseCase> addTodoUseCaseProvider,
       Provider<UpdateTodoUseCase> updateTodoUseCaseProvider,
       Provider<DeleteTodoUseCase> deleteTodoUseCaseProvider,
-      Provider<ToggleTodoCompleteUseCase> toggleTodoCompleteUseCaseProvider) {
+      Provider<ToggleTodoCompleteUseCase> toggleTodoCompleteUseCaseProvider,
+      Provider<TodoAlarmScheduler> alarmSchedulerProvider) {
     this.savedStateHandleProvider = savedStateHandleProvider;
     this.getTodosUseCaseProvider = getTodosUseCaseProvider;
     this.getTodoByIdUseCaseProvider = getTodoByIdUseCaseProvider;
@@ -58,11 +62,12 @@ public final class TodoViewModel_Factory implements Factory<TodoViewModel> {
     this.updateTodoUseCaseProvider = updateTodoUseCaseProvider;
     this.deleteTodoUseCaseProvider = deleteTodoUseCaseProvider;
     this.toggleTodoCompleteUseCaseProvider = toggleTodoCompleteUseCaseProvider;
+    this.alarmSchedulerProvider = alarmSchedulerProvider;
   }
 
   @Override
   public TodoViewModel get() {
-    return newInstance(savedStateHandleProvider.get(), getTodosUseCaseProvider.get(), getTodoByIdUseCaseProvider.get(), addTodoUseCaseProvider.get(), updateTodoUseCaseProvider.get(), deleteTodoUseCaseProvider.get(), toggleTodoCompleteUseCaseProvider.get());
+    return newInstance(savedStateHandleProvider.get(), getTodosUseCaseProvider.get(), getTodoByIdUseCaseProvider.get(), addTodoUseCaseProvider.get(), updateTodoUseCaseProvider.get(), deleteTodoUseCaseProvider.get(), toggleTodoCompleteUseCaseProvider.get(), alarmSchedulerProvider.get());
   }
 
   public static TodoViewModel_Factory create(Provider<SavedStateHandle> savedStateHandleProvider,
@@ -71,14 +76,16 @@ public final class TodoViewModel_Factory implements Factory<TodoViewModel> {
       Provider<AddTodoUseCase> addTodoUseCaseProvider,
       Provider<UpdateTodoUseCase> updateTodoUseCaseProvider,
       Provider<DeleteTodoUseCase> deleteTodoUseCaseProvider,
-      Provider<ToggleTodoCompleteUseCase> toggleTodoCompleteUseCaseProvider) {
-    return new TodoViewModel_Factory(savedStateHandleProvider, getTodosUseCaseProvider, getTodoByIdUseCaseProvider, addTodoUseCaseProvider, updateTodoUseCaseProvider, deleteTodoUseCaseProvider, toggleTodoCompleteUseCaseProvider);
+      Provider<ToggleTodoCompleteUseCase> toggleTodoCompleteUseCaseProvider,
+      Provider<TodoAlarmScheduler> alarmSchedulerProvider) {
+    return new TodoViewModel_Factory(savedStateHandleProvider, getTodosUseCaseProvider, getTodoByIdUseCaseProvider, addTodoUseCaseProvider, updateTodoUseCaseProvider, deleteTodoUseCaseProvider, toggleTodoCompleteUseCaseProvider, alarmSchedulerProvider);
   }
 
   public static TodoViewModel newInstance(SavedStateHandle savedStateHandle,
       GetTodosUseCase getTodosUseCase, GetTodoByIdUseCase getTodoByIdUseCase,
       AddTodoUseCase addTodoUseCase, UpdateTodoUseCase updateTodoUseCase,
-      DeleteTodoUseCase deleteTodoUseCase, ToggleTodoCompleteUseCase toggleTodoCompleteUseCase) {
-    return new TodoViewModel(savedStateHandle, getTodosUseCase, getTodoByIdUseCase, addTodoUseCase, updateTodoUseCase, deleteTodoUseCase, toggleTodoCompleteUseCase);
+      DeleteTodoUseCase deleteTodoUseCase, ToggleTodoCompleteUseCase toggleTodoCompleteUseCase,
+      TodoAlarmScheduler alarmScheduler) {
+    return new TodoViewModel(savedStateHandle, getTodosUseCase, getTodoByIdUseCase, addTodoUseCase, updateTodoUseCase, deleteTodoUseCase, toggleTodoCompleteUseCase, alarmScheduler);
   }
 }

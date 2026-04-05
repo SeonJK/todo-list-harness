@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.todo.app-mergeDebugResources-69:/values-ka/values-ka.xml",
+            "outputFile": "com.example.todo.app-mergeDebugResources-73:/values-ka/values-ka.xml",
             "map": [
                 {
                     "source": "/Users/seonjk/.gradle/caches/transforms-4/333cdf723ee421f62c9332e7b59c2b21/transformed/foundation-release/res/values-ka/values-ka.xml",

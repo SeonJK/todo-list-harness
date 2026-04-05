@@ -3,6 +3,7 @@ package com.example.todo.feature.todo.presentation
 import androidx.lifecycle.SavedStateHandle
 import com.example.todo.MainDispatcherRule
 import com.example.todo.R
+import com.example.todo.alarm.TodoAlarmScheduler
 import com.example.todo.domain.model.Todo
 import com.example.todo.domain.repository.TodoRepository
 import com.example.todo.domain.usecase.AddTodoUseCase
@@ -109,9 +110,18 @@ class TodoViewModelTest {
             addTodoUseCase = AddTodoUseCase(repository),
             updateTodoUseCase = updateTodoUseCase,
             deleteTodoUseCase = DeleteTodoUseCase(repository),
-            toggleTodoCompleteUseCase = ToggleTodoCompleteUseCase(updateTodoUseCase)
+            toggleTodoCompleteUseCase = ToggleTodoCompleteUseCase(updateTodoUseCase),
+            alarmScheduler = NoOpAlarmScheduler()
         )
     }
+}
+
+private class NoOpAlarmScheduler : TodoAlarmScheduler {
+    override suspend fun sync(todo: Todo) = Unit
+
+    override suspend fun cancel(todoId: Long) = Unit
+
+    override suspend fun rescheduleAll() = Unit
 }
 
 private class FakeTodoRepository(
