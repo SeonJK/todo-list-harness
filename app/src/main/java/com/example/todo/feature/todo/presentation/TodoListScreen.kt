@@ -60,9 +60,11 @@ import com.example.todo.external.ExternalTodoTask
 import com.example.todo.feature.external.presentation.ExternalTodoViewModel
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 
 private val DueDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("M월 d일 HH:mm")
+private val ExternalDueDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
 private enum class TodoListFilter {
     LOCAL,
@@ -358,7 +360,7 @@ private fun ExternalTodoItem(task: ExternalTodoTask) {
         val dueDateText = task.dueDateText
         if (dueDateText != null) {
             Text(
-                text = dueDateText,
+                text = formatExternalDueDate(dueDateText),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp)
@@ -480,4 +482,15 @@ private fun dueDateColor(dueDate: LocalDateTime): Color {
         dueDate.toLocalDate().isEqual(today) -> Color(0xFFB96A00)
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
+}
+
+private fun formatExternalDueDate(dueDateText: String): String {
+    return runCatching {
+        OffsetDateTime.parse(dueDateText)
+            .toLocalDateTime()
+            .format(ExternalDueDateFormatter)
+    }.recoverCatching {
+        LocalDateTime.parse(dueDateText, DateTimeFormatter.ISO_LOCAL_DATE_TIME)
+            .format(ExternalDueDateFormatter)
+    }.getOrDefault(dueDateText.take(16).replace('T', ' '))
 }
