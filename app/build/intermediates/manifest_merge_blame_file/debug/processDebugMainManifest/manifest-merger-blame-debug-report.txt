@@ -9,14 +9,14 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-11-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:5:5-77
-11-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:5:22-74
+11-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:5:5-77
+11-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:5:22-74
 12    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-12-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:6:5-81
-12-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:6:22-78
+12-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:6:5-81
+12-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:6:22-78
 13    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-13-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:7:5-79
-13-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:7:22-76
+13-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:7:5-79
+13-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:7:22-76
 14    <uses-permission android:name="android.permission.WAKE_LOCK" />
 14-->[androidx.work:work-runtime:2.9.1] /Users/seonjk/.gradle/caches/transforms-4/2bb666d1d27949986f79c51c8880271b/transformed/work-runtime-2.9.1/AndroidManifest.xml:23:5-68
 14-->[androidx.work:work-runtime:2.9.1] /Users/seonjk/.gradle/caches/transforms-4/2bb666d1d27949986f79c51c8880271b/transformed/work-runtime-2.9.1/AndroidManifest.xml:23:22-65
@@ -39,79 +39,79 @@
 22-->[androidx.core:core:1.13.1] /Users/seonjk/.gradle/caches/transforms-4/6b853d29955319f802c55f1030d9aff2/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 23
 24    <application
-24-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:9:5-53:19
+24-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:9:5-53:19
 25        android:name="com.example.todo.TodoApplication"
-25-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:10:9-40
+25-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:10:9-40
 26        android:allowBackup="true"
-26-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:11:9-35
+26-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:11:9-35
 27        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 27-->[androidx.core:core:1.13.1] /Users/seonjk/.gradle/caches/transforms-4/6b853d29955319f802c55f1030d9aff2/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 28        android:dataExtractionRules="@xml/data_extraction_rules"
-28-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:12:9-65
+28-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:12:9-65
 29        android:debuggable="true"
 30        android:extractNativeLibs="false"
 31        android:fullBackupContent="@xml/backup_rules"
-31-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:13:9-54
+31-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:13:9-54
 32        android:icon="@android:drawable/ic_menu_agenda"
-32-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:14:9-56
+32-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:14:9-56
 33        android:label="@string/app_name"
-33-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:15:9-41
+33-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:15:9-41
 34        android:roundIcon="@android:drawable/ic_menu_agenda"
-34-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:16:9-61
+34-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:16:9-61
 35        android:supportsRtl="true"
-35-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:17:9-35
+35-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:17:9-35
 36        android:theme="@style/Theme.Todo" >
-36-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:18:9-42
+36-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:18:9-42
 37        <activity
-37-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:19:9-27:20
+37-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:19:9-27:20
 38            android:name="com.example.todo.MainActivity"
-38-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:20:13-41
+38-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:20:13-41
 39            android:exported="true" >
-39-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:21:13-36
+39-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:21:13-36
 40            <intent-filter>
-40-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:22:13-26:29
+40-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:22:13-26:29
 41                <action android:name="android.intent.action.MAIN" />
-41-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:23:17-69
-41-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:23:25-66
+41-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:23:17-69
+41-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:23:25-66
 42
 43                <category android:name="android.intent.category.LAUNCHER" />
-43-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:25:17-77
-43-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:25:27-74
+43-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:25:17-77
+43-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:25:27-74
 44            </intent-filter>
 45        </activity>
 46
 47        <receiver
-47-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:29:9-31:40
+47-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:29:9-31:40
 48            android:name="com.example.todo.alarm.TodoAlarmReceiver"
-48-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:30:13-52
+48-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:30:13-52
 49            android:exported="false" />
-49-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:31:13-37
+49-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:31:13-37
 50        <receiver
-50-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:33:9-41:20
+50-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:33:9-41:20
 51            android:name="com.example.todo.alarm.TodoBootReceiver"
-51-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:34:13-51
+51-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:34:13-51
 52            android:enabled="true"
-52-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:35:13-35
+52-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:35:13-35
 53            android:exported="true" >
-53-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:36:13-36
+53-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:36:13-36
 54            <intent-filter>
-54-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:37:13-40:29
+54-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:37:13-40:29
 55                <action android:name="android.intent.action.BOOT_COMPLETED" />
-55-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:38:17-79
-55-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:38:25-76
+55-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:38:17-79
+55-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:38:25-76
 56                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-56-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:39:17-84
-56-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:39:25-81
+56-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:39:17-84
+56-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:39:25-81
 57            </intent-filter>
 58        </receiver>
 59
 60        <provider
 61            android:name="androidx.startup.InitializationProvider"
-61-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:44:13-67
+61-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:44:13-67
 62            android:authorities="com.example.todo.androidx-startup"
-62-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:45:13-68
+62-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:45:13-68
 63            android:exported="false" >
-63-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:46:13-37
+63-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:46:13-37
 64            <meta-data
 64-->[androidx.emoji2:emoji2:1.3.0] /Users/seonjk/.gradle/caches/transforms-4/fe4d3644ae143dfba3da84c48abe4d97/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
 65                android:name="androidx.emoji2.text.EmojiCompatInitializer"
@@ -265,8 +265,8 @@
 141            <intent-filter>
 141-->[androidx.work:work-runtime:2.9.1] /Users/seonjk/.gradle/caches/transforms-4/2bb666d1d27949986f79c51c8880271b/transformed/work-runtime-2.9.1/AndroidManifest.xml:116:13-120:29
 142                <action android:name="android.intent.action.BOOT_COMPLETED" />
-142-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:38:17-79
-142-->/Users/seonjk/Harness/apps/todo-list/app/src/main/AndroidManifest.xml:38:25-76
+142-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:38:17-79
+142-->/Users/seonjk/Harness/apps/todo-list-android/app/src/main/AndroidManifest.xml:38:25-76
 143                <action android:name="android.intent.action.TIME_SET" />
 143-->[androidx.work:work-runtime:2.9.1] /Users/seonjk/.gradle/caches/transforms-4/2bb666d1d27949986f79c51c8880271b/transformed/work-runtime-2.9.1/AndroidManifest.xml:118:17-73
 143-->[androidx.work:work-runtime:2.9.1] /Users/seonjk/.gradle/caches/transforms-4/2bb666d1d27949986f79c51c8880271b/transformed/work-runtime-2.9.1/AndroidManifest.xml:118:25-70
