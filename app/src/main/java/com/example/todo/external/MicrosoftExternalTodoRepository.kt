@@ -13,13 +13,18 @@ import com.microsoft.identity.client.PublicClientApplication
 import com.microsoft.identity.client.SilentAuthenticationCallback
 import com.microsoft.identity.client.SignInParameters
 import com.microsoft.identity.client.exception.MsalException
+import com.microsoft.identity.client.exception.MsalUiRequiredException
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -34,6 +39,13 @@ class MicrosoftExternalTodoRepository @Inject constructor(
 
     private var publicClientApplication: ISingleAccountPublicClientApplication? = null
     private var account: IAccount? = null
+    private val repositoryScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    init {
+        repositoryScope.launch {
+            restoreMicrosoftConnection()
+        }
+    }
 
     override suspend fun connectMicrosoft(activity: Activity) {
         setMicrosoftProvider(
@@ -42,10 +54,17 @@ class MicrosoftExternalTodoRepository @Inject constructor(
         )
         runCatching {
             val app = getPublicClientApplication()
-            val result = signIn(app, activity)
-            account = result.account
+            val currentAccount = account ?: getCurrentAccountOrNull(app)
+            val accessToken = if (currentAccount == null) {
+                val result = signIn(app, activity)
+                account = result.account
+                result.accessToken
+            } else {
+                account = currentAccount
+                acquireTokenForCurrentAccount(app, activity, currentAccount)
+            }
             setMicrosoftProvider(isEnabled = true, status = ExternalTodoProviderStatus.READY)
-            loadTasks(result.accessToken)
+            loadTasks(accessToken)
         }.onFailure { throwable ->
             _state.update {
                 it.copy(
@@ -69,7 +88,9 @@ class MicrosoftExternalTodoRepository @Inject constructor(
         if (!_state.value.isMicrosoftConnected) return
         runCatching {
             val app = getPublicClientApplication()
-            val currentAccount = account ?: getCurrentAccount(app).also { account = it }
+            val currentAccount = account ?: getCurrentAccountOrNull(app)
+                ?.also { account = it }
+                ?: error("Microsoft 계정 연결이 필요합니다.")
             val token = acquireTokenSilent(app, currentAccount)
             loadTasks(token)
         }.onFailure { throwable ->
@@ -87,6 +108,17 @@ class MicrosoftExternalTodoRepository @Inject constructor(
         val lists = graphClient.getTodoLists(accessToken)
         val tasks = lists.flatMap { graphClient.getTasks(accessToken, it) }
         _state.update { it.copy(tasks = tasks, isLoading = false, error = null) }
+    }
+
+    private suspend fun restoreMicrosoftConnection() {
+        runCatching {
+            val app = getPublicClientApplication()
+            val currentAccount = getCurrentAccountOrNull(app)
+            account = currentAccount
+            if (currentAccount != null) {
+                setMicrosoftProvider(isEnabled = true, status = ExternalTodoProviderStatus.READY)
+            }
+        }
     }
 
     private suspend fun getPublicClientApplication(): ISingleAccountPublicClientApplication {
@@ -135,6 +167,32 @@ class MicrosoftExternalTodoRepository @Inject constructor(
         application.signIn(parameters)
     }
 
+    private suspend fun signInAgain(
+        application: ISingleAccountPublicClientApplication,
+        activity: Activity
+    ): IAuthenticationResult = suspendCancellableCoroutine { continuation ->
+        val parameters = SignInParameters.builder()
+            .withActivity(activity)
+            .withScopes(MICROSOFT_GRAPH_SCOPES.toList())
+            .withCallback(
+                object : AuthenticationCallback {
+                    override fun onSuccess(authenticationResult: IAuthenticationResult) {
+                        continuation.resume(authenticationResult)
+                    }
+
+                    override fun onError(exception: MsalException) {
+                        continuation.resumeWithException(exception)
+                    }
+
+                    override fun onCancel() {
+                        continuation.resumeWithException(IllegalStateException("Microsoft 로그인이 취소되었습니다."))
+                    }
+                }
+            )
+            .build()
+        application.signInAgain(parameters)
+    }
+
     private suspend fun signOut(
         application: ISingleAccountPublicClientApplication
     ): Boolean = suspendCancellableCoroutine { continuation ->
@@ -149,17 +207,13 @@ class MicrosoftExternalTodoRepository @Inject constructor(
         })
     }
 
-    private suspend fun getCurrentAccount(
+    private suspend fun getCurrentAccountOrNull(
         application: ISingleAccountPublicClientApplication
-    ): IAccount = suspendCancellableCoroutine { continuation ->
+    ): IAccount? = suspendCancellableCoroutine { continuation ->
         application.getCurrentAccountAsync(
             object : ISingleAccountPublicClientApplication.CurrentAccountCallback {
                 override fun onAccountLoaded(activeAccount: IAccount?) {
-                    if (activeAccount == null) {
-                        continuation.resumeWithException(IllegalStateException("Microsoft 계정 연결이 필요합니다."))
-                    } else {
-                        continuation.resume(activeAccount)
-                    }
+                    continuation.resume(activeAccount)
                 }
 
                 override fun onAccountChanged(priorAccount: IAccount?, currentAccount: IAccount?) = Unit
@@ -169,6 +223,20 @@ class MicrosoftExternalTodoRepository @Inject constructor(
                 }
             }
         )
+    }
+
+    private suspend fun acquireTokenForCurrentAccount(
+        application: ISingleAccountPublicClientApplication,
+        activity: Activity,
+        currentAccount: IAccount
+    ): String {
+        return try {
+            acquireTokenSilent(application, currentAccount)
+        } catch (exception: MsalUiRequiredException) {
+            val result = signInAgain(application, activity)
+            account = result.account
+            result.accessToken
+        }
     }
 
     private suspend fun acquireTokenSilent(
