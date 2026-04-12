@@ -39,4 +39,22 @@
     <string name="toggle_completion">완료 상태 변경</string>
     <string name="select_due_date">날짜 선택</string>
     <string name="select_due_time">시간 선택</string>
+    <string name="settings">설정</string>
+    <string name="settings_title">설정</string>
+    <string name="external_todo_settings_title">외부 할 일 연동</string>
+    <string name="external_todo_settings_description">연동할 수 있는 외부 할 일 서비스를 선택하세요.</string>
+    <string name="external_todo_loading">외부 할 일을 불러오는 중입니다.</string>
+    <string name="provider_microsoft_todo">Microsoft To Do</string>
+    <string name="provider_samsung_reminder">Samsung Reminder</string>
+    <string name="provider_apple_reminders_calendar">Apple 미리알림 / 캘린더</string>
+    <string name="provider_connected">연결됨</string>
+    <string name="provider_disconnected">연결되지 않음</string>
+    <string name="provider_not_supported">이 Android 앱에서 직접 연동을 지원하지 않습니다.</string>
+    <string name="local_todos">내 할 일</string>
+    <string name="external_todos">외부</string>
+    <string name="external_todo_not_connected_title">외부 할 일이 연결되지 않았습니다</string>
+    <string name="external_todo_not_connected_description">설정에서 Microsoft To Do를 연결하면 외부 할 일을 볼 수 있습니다.</string>
+    <string name="external_todo_empty_title">외부 할 일이 없습니다</string>
+    <string name="external_todo_empty_description">Microsoft To Do에 표시할 할 일이 없습니다.</string>
+    <string name="open_settings">설정 열기</string>
 </resources>

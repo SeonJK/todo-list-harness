@@ -8,6 +8,8 @@ import com.example.todo.data.local.AppDatabase
 import com.example.todo.data.local.TodoDao
 import com.example.todo.data.repository.TodoRepositoryImpl
 import com.example.todo.domain.repository.TodoRepository
+import com.example.todo.external.ExternalTodoRepository
+import com.example.todo.external.MicrosoftExternalTodoRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -45,4 +47,9 @@ abstract class RepositoryModule {
     abstract fun bindTodoAlarmScheduler(
         scheduler: AndroidTodoAlarmScheduler
     ): TodoAlarmScheduler
+
+    @Binds
+    abstract fun bindExternalTodoRepository(
+        repository: MicrosoftExternalTodoRepository
+    ): ExternalTodoRepository
 }

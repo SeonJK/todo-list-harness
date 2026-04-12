@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.todo.alarm.TodoAlarmScheduler
+import com.example.todo.feature.settings.presentation.SettingsRoute
 import com.example.todo.feature.todo.presentation.TodoDetailRoute
 import com.example.todo.feature.todo.presentation.TodoListRoute
 import com.example.todo.ui.theme.TodoTheme
@@ -57,6 +58,9 @@ private fun TodoApp(initialTodoId: Long?) {
         composable(TodoDestination.List.route) {
             TodoListRoute(navController = navController)
         }
+        composable(TodoDestination.Settings.route) {
+            SettingsRoute(navController = navController)
+        }
         composable(TodoDestination.Detail.route) {
             TodoDetailRoute(navController = navController)
         }
@@ -71,6 +75,7 @@ private fun TodoApp(initialTodoId: Long?) {
 
 sealed class TodoDestination(val route: String) {
     data object List : TodoDestination("todo-list")
+    data object Settings : TodoDestination("settings")
     data object Detail : TodoDestination("todo-detail")
     data object Edit : TodoDestination("todo-detail/{todoId}") {
         const val todoIdArg = "todoId"
